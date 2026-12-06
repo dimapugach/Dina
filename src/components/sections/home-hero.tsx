@@ -36,15 +36,6 @@ export function HomeHero({ locale, dict, photo }: { locale: Locale; dict: Dictio
                 <div><p className="font-[Playfair_Display] text-8xl text-gold" style={{ fontFamily: '"Playfair Display", serif' }}>DG</p><p className="mt-3 text-sm text-white/60">{h.photoPlaceholder}</p></div>
               </div>
             )}
-            <div className="pointer-events-none absolute inset-3.5 rounded-t-[190px] rounded-b-2xl border border-gold/25" aria-hidden />
-          </div>
-          <div className="absolute -start-2 bottom-16 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-sm font-semibold text-navy shadow-soft sm:-start-7">
-            <span className="grid size-10 place-items-center rounded-xl bg-emerald/10 text-emerald"><ShieldCheck className="size-5" aria-hidden /></span>
-            <span>{h.badgeLicensed}<small className="block font-normal text-muted">{h.badgeLicensedSub}</small></span>
-          </div>
-          <div className="absolute -end-2 top-12 flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-sm font-semibold text-navy shadow-soft sm:-end-5">
-            <span className="grid size-10 place-items-center rounded-xl bg-emerald/10 text-emerald"><Globe className="size-5" aria-hidden /></span>
-            <span dir="ltr">EN · RU · HE<small className="block font-normal text-muted" dir="auto">{h.badgeLanguages}</small></span>
           </div>
         </Reveal>
       </div>
