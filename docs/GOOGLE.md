@@ -4,7 +4,7 @@
 Отзывы и рейтинг загружаются **напрямую из Google** — сайт не хранит и не редактирует их. Если профиля Google Business нет или ключ не задан, блок отзывов показывает только отзывы, вручную добавленные и проверенные в админке. Если нет и их, блок честно сообщает, что отзывы скоро появятся. Рейтинг 5.0 и любые цифры **не выводятся**, пока не получены из Google.
 
 1. Убедитесь, что у Дины есть подтверждённый профиль **Google Business Profile**.
-2. Найдите Place ID: https://developers.google.com/maps/documentation/places/web-service/place-id → поиск по названию → скопируйте `ChIJ…` → `GOOGLE_PLACE_ID`.
+2. Place ID указывать **не обязательно**: сайт сам находит профиль по названию (`GOOGLE_PLACE_QUERY`, принимается только карточка, где в названии есть «Griman»). Если найдётся не та карточка — укажите Place ID вручную: https://developers.google.com/maps/documentation/places/web-service/place-id → `GOOGLE_PLACE_ID`.
 3. https://console.cloud.google.com → новый проект → подключите платёжный аккаунт (Google требует его даже для бесплатного объёма).
 4. APIs & Services → Library → **Places API (New)** → Enable.
 5. Credentials → Create credentials → API key → **Restrict key**: API restrictions → только *Places API (New)*. Ключ используется только на сервере → `GOOGLE_PLACES_API_KEY`.

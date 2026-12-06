@@ -70,10 +70,33 @@ export type GoogleReviews = {
   reviews: { author: string; authorUrl?: string; photo?: string; rating: number; text: string; relativeTime: string; publishTime: string; language?: string }[];
 };
 
+/**
+ * The Place ID from GOOGLE_PLACE_ID, or — if not set — found once a week with Places Text Search.
+ * Only a result whose name contains "Griman" is accepted, so another business is never shown by mistake.
+ */
+async function resolvePlaceId(): Promise<string | null> {
+  if (env.placeId) return env.placeId;
+  try {
+    const r = await fetch("https://places.googleapis.com/v1/places:searchText", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": env.placesKey, "X-Goog-FieldMask": "places.id,places.displayName" },
+      body: JSON.stringify({ textQuery: env.placeQuery, regionCode: "CA" }),
+      next: { revalidate: 604800, tags: ["google-reviews"] },
+    });
+    if (!r.ok) { console.error("Places searchText", r.status); return null; }
+    const j = (await r.json()) as { places?: { id: string; displayName?: { text?: string } }[] };
+    const match = j.places?.find((p) => /griman/i.test(p.displayName?.text ?? ""));
+    if (!match) console.error("Places searchText: no Griman listing found for", env.placeQuery);
+    return match?.id ?? null;
+  } catch (e) { console.error((e as Error).message); return null; }
+}
+
 export async function fetchGoogleReviews(languageCode = "en"): Promise<GoogleReviews | null> {
   if (!features.places) return null;
   try {
-    const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(env.placeId)}?languageCode=${languageCode}`, {
+    const placeId = await resolvePlaceId();
+    if (!placeId) return null;
+    const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=${languageCode}`, {
       headers: { "X-Goog-Api-Key": env.placesKey, "X-Goog-FieldMask": "rating,userRatingCount,reviews,googleMapsUri" },
       next: { revalidate: 21600, tags: ["google-reviews"] }, // refresh every 6 hours
     });
@@ -84,7 +107,7 @@ export async function fetchGoogleReviews(languageCode = "en"): Promise<GoogleRev
       rating: typeof j.rating === "number" ? j.rating : null,
       count: typeof j.userRatingCount === "number" ? j.userRatingCount : null,
       mapsUrl: j.googleMapsUri ?? null,
-      writeReviewUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(env.placeId)}`,
+      writeReviewUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`,
       reviews: ((j.reviews ?? []) as R[]).map((x) => ({
         author: x.authorAttribution?.displayName ?? "Google user",
         authorUrl: x.authorAttribution?.uri,

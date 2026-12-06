@@ -13,6 +13,8 @@ export const env = {
   adminEmail: process.env.ADMIN_NOTIFICATION_EMAIL || "",
   placesKey: process.env.GOOGLE_PLACES_API_KEY || "",
   placeId: process.env.GOOGLE_PLACE_ID || "",
+  // Used to find the Google Business Profile automatically when GOOGLE_PLACE_ID is not set
+  placeQuery: process.env.GOOGLE_PLACE_QUERY || "Dina Griman Licensed Insurance Broker Winnipeg",
   calendarId: process.env.GOOGLE_CALENDAR_ID || "",
   gsaEmail: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || "",
   gsaKey: (process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY || "").replace(/\\n/g, "\n"),
@@ -23,7 +25,7 @@ export const env = {
 export const features = {
   get database() { return Boolean(env.supabaseUrl && env.supabaseAnonKey && env.supabaseServiceKey && env.encryptionKey); },
   get email() { return Boolean(env.resendKey && env.emailFrom); },
-  get places() { return Boolean(env.placesKey && env.placeId); },
+  get places() { return Boolean(env.placesKey); },
   get calendar() { return Boolean(env.calendarId && env.gsaEmail && env.gsaKey); },
   get turnstile() { return Boolean(env.turnstileSecret && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY); },
 };
