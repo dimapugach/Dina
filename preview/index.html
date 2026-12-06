@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dina Griman — Licensed Insurance Broker · Home preview</title>
+<meta name="description" content="Design preview of the home page for Dina Griman, Licensed Insurance Broker in Winnipeg, Manitoba.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#10243A; --navy-2:#173350; --emerald:#176B59; --emerald-2:#1E8670; --gold:#C5A46D; --gold-2:#E2CFA4;
+  --white:#fff; --bg:#F5F7FA; --ink:#10243A; --muted:#51627A; --line:#E3E8EF;
+  --serif:"Playfair Display", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:18px; --shadow:0 1px 2px rgba(16,36,58,.06),0 12px 32px -12px rgba(16,36,58,.18);
+}
+html[lang="he"]{ --serif:"Frank Ruhl Libre", Georgia, serif; --sans:"Heebo", system-ui, sans-serif; }
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.container{width:min(1200px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;inset-inline-start:-999px;top:8px;background:var(--gold);color:var(--navy);padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{inset-inline-start:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--emerald)}
+html[lang="he"] .eyebrow{letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;padding:.9em 1.45em;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,color .2s;font-family:inherit;min-height:48px}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:var(--navy)} .btn-gold:hover{background:var(--gold-2);box-shadow:0 10px 24px -10px rgba(197,164,109,.8)}
+.btn-emerald{background:var(--emerald);color:#fff} .btn-emerald:hover{background:var(--emerald-2)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff} .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn-outline{border-color:var(--line);color:var(--navy);background:#fff} .btn-outline:hover{border-color:var(--emerald);color:var(--emerald)}
+.ico{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[dir="rtl"] .flip{transform:scaleX(-1)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(16,36,58,.92);backdrop-filter:saturate(1.4) blur(14px);color:#fff;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mono{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--gold),#a8864f);color:var(--navy);font-family:"Playfair Display",serif;font-weight:700;font-size:1.05rem;letter-spacing:.02em}
+.brand b{font-family:var(--serif);font-size:1.15rem;font-weight:600;display:block;line-height:1.1;white-space:nowrap}
+.brand small{white-space:nowrap}
+@media (max-width:480px){header .brand small{display:none}.nav{height:64px}.mono{width:38px;height:38px}.lang button{padding:6px 9px}}
+.brand small{font-size:.72rem;color:var(--gold-2);letter-spacing:.08em;text-transform:uppercase}
+.menu{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.menu a{text-decoration:none;font-size:.93rem;color:rgba(255,255,255,.82);padding:6px 0;position:relative}
+.menu a:hover{color:#fff} .menu a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transition:transform .25s}
+.menu a:hover::after{transform:scaleX(1)}
+.right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;font-size:.78rem;font-weight:600;padding:6px 11px;border-radius:999px;color:rgba(255,255,255,.75);min-width:24px;text-align:center}
+.lang button[aria-pressed="true"]{background:var(--gold);color:var(--navy)}
+.lang button:focus-visible{outline:2px solid var(--gold)}
+.burger{display:none;background:none;border:0;color:#fff;padding:8px;cursor:pointer}
+@media (max-width:1040px){.menu,.right .btn{display:none}.burger{display:block}}
+.drawer{display:none;background:var(--navy);padding:8px 20px 24px}
+.drawer.open{display:block}
+.drawer a{display:block;color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1200px 600px at 85% -10%,rgba(23,107,89,.45),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(197,164,109,.18),transparent 60%),var(--navy);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:88px 0 120px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;padding:56px 0 96px;gap:40px}}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{font-size:clamp(2.6rem,5.6vw,4.4rem);margin:18px 0 20px}
+.hero h1 em{font-style:italic;color:var(--gold-2)}
+html[lang="he"] .hero h1 em{font-style:normal}
+.hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:rgba(255,255,255,.8);max-width:34em;margin:0 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.portrait{position:relative;aspect-ratio:4/5;max-width:440px;justify-self:center;width:100%}
+.portrait .frame{position:absolute;inset:0;border-radius:200px 200px 24px 24px;background:linear-gradient(160deg,#1d3d5f,#0c1b2c);border:1px solid rgba(197,164,109,.4);overflow:hidden;display:grid;place-items:center;text-align:center}
+.portrait .frame::after{content:"";position:absolute;inset:14px;border-radius:190px 190px 16px 16px;border:1px solid rgba(197,164,109,.22)}
+.ph{color:rgba(255,255,255,.6);font-size:.85rem;padding:0 40px}
+.ph .big{font-family:"Playfair Display",serif;font-size:5.5rem;color:var(--gold);opacity:.9;line-height:1}
+.badge{position:absolute;background:#fff;color:var(--navy);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.88rem;font-weight:600}
+.badge .dot{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(23,107,89,.1);color:var(--emerald)}
+.badge small{display:block;font-weight:400;color:var(--muted);font-size:.76rem}
+.b1{inset-inline-start:-28px;bottom:70px} .b2{inset-inline-end:-18px;top:46px}
+@media (max-width:560px){.b1{inset-inline-start:0}.b2{inset-inline-end:0}}
+
+/* trust strip */
+.trust{position:relative;margin-top:-56px;z-index:2}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.trust-item{display:flex;gap:14px;align-items:center;padding:26px 24px}
+.trust-item+.trust-item{border-inline-start:1px solid var(--line)}
+.trust-item .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bg);color:var(--emerald);flex:none}
+.trust-item b{display:block;font-size:.98rem;line-height:1.3}
+.trust-item span{font-size:.8rem;color:var(--muted)}
+@media (max-width:900px){.trust-grid{grid-template-columns:1fr 1fr}.trust-item:nth-child(3){border-inline-start:0}.trust-item:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:520px){.trust-grid{grid-template-columns:1fr}.trust-item+.trust-item{border-inline-start:0;border-top:1px solid var(--line)}}
+
+section{padding:110px 0}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:12px 0 16px}
+.sec-head p{color:var(--muted);font-size:1.08rem;margin:0}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+.about-visual{position:relative;aspect-ratio:1;border-radius:28px;background:linear-gradient(135deg,var(--bg),#e9eef5);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.about-visual .quote{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,1.9rem);color:var(--navy);padding:48px;line-height:1.35}
+.about-visual .quote::before{content:"“";display:block;font-size:4.5rem;color:var(--gold);line-height:.6;margin-bottom:12px}
+.about-visual .sig{display:block;margin-top:20px;font-family:var(--sans);font-size:.9rem;color:var(--emerald);font-weight:600}
+.checks{list-style:none;padding:0;margin:28px 0 36px;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks .ico{color:var(--emerald);margin-top:4px}
+
+/* services */
+.services{background:var(--bg)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px 28px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .3s,box-shadow .3s,border-color .3s;position:relative;overflow:hidden}
+.svc::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--emerald),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+html[dir="rtl"] .svc::before{transform-origin:right}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:transparent} .svc:hover::before{transform:scaleX(1)}
+.svc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(23,107,89,.1),rgba(197,164,109,.14));color:var(--emerald)}
+.svc .ic .ico{width:24px;height:24px}
+.svc h3{font-size:1.3rem}
+.svc p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.svc .more{color:var(--emerald);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:6px}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media (max-width:900px){.why-grid{grid-template-columns:1fr}}
+.why{padding:34px;border-radius:var(--r);border:1px solid var(--line);background:#fff}
+.why .n{font-family:var(--serif);font-size:2.4rem;color:var(--gold);line-height:1}
+.why h3{font-size:1.25rem;margin:14px 0 8px}
+.why p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* calculator */
+.calc{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.calc::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(23,107,89,.5),transparent 65%);inset-inline-end:-200px;top:-200px;pointer-events:none}
+.calc .sec-head p{color:rgba(255,255,255,.72)} .calc .eyebrow{color:var(--gold)}
+.calc-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;position:relative;z-index:1}
+@media (max-width:900px){.calc-grid{grid-template-columns:1fr}}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:32px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:560px){.fields{grid-template-columns:1fr}}
+.field label{display:block;font-size:.82rem;color:rgba(255,255,255,.75);margin-bottom:7px;font-weight:500}
+.field input,.field select{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:13px 14px;font:inherit;min-height:48px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(197,164,109,.25)}
+.field select option{color:var(--navy)}
+.result{background:linear-gradient(160deg,#fff,#f4efe4);color:var(--navy);border-radius:22px;padding:34px;display:flex;flex-direction:column;gap:14px}
+.result .amt{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3rem);color:var(--emerald);line-height:1.05}
+.result dl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;margin:6px 0;font-size:.9rem}
+.result dt{color:var(--muted)} .result dd{margin:0;font-weight:600;text-align:end}
+.result .warn{font-size:.78rem;color:var(--muted);border-top:1px solid #e6dcc8;padding-top:14px;margin-top:auto}
+.result .note{font-size:.85rem;background:rgba(23,107,89,.08);padding:10px 12px;border-radius:10px;color:var(--emerald)}
+
+/* reviews */
+.reviews-box{border:1.5px dashed #cdd6e2;border-radius:22px;padding:48px;text-align:center;background:var(--bg)}
+.reviews-box .g{display:inline-flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
+.reviews-box p{color:var(--muted);max-width:560px;margin:0 auto 24px}
+.reviews-box .ctas{justify-content:center}
+
+/* contact */
+.contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
+.cinfo{display:grid;gap:16px;margin-top:28px}
+.cinfo div{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.cinfo .ic{color:var(--emerald)}
+.cinfo small{display:block;color:var(--muted);font-size:.78rem}
+.tbc{display:inline-block;font-size:.7rem;font-weight:600;background:#fff4dd;color:#7a5a17;border-radius:6px;padding:2px 7px;margin-inline-start:6px;vertical-align:middle}
+form.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:36px;box-shadow:var(--shadow)}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line)} .steps span.on{background:var(--emerald)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:560px){.f2{grid-template-columns:1fr}}
+.lf label{display:block;font-size:.84rem;font-weight:600;margin-bottom:6px}
+.lf input,.lf select,.lf textarea{width:100%;border:1px solid #cfd8e3;border-radius:12px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;min-height:48px}
+.lf textarea{min-height:110px;resize:vertical}
+.lf input:focus,.lf select:focus,.lf textarea:focus{outline:none;border-color:var(--emerald);box-shadow:0 0 0 3px rgba(23,107,89,.15)}
+.lf .err{color:#b42318;font-size:.78rem;min-height:1.1em;margin-top:4px}
+.lf [aria-invalid="true"]{border-color:#b42318}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--muted);margin:6px 0 4px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--emerald);flex:none}
+.form-actions{display:flex;justify-content:space-between;gap:12px;margin-top:20px}
+.status{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.9rem;display:none}
+.status.show{display:block} .status.info{background:#fff4dd;color:#6b4e12}
+.hide{display:none}
+
+/* footer */
+footer{background:var(--navy);color:rgba(255,255,255,.72);padding:72px 0 110px;font-size:.92rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+@media (max-width:900px){.foot{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer a{text-decoration:none} footer a:hover{color:var(--gold-2)}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:48px;padding-top:24px;font-size:.78rem;color:rgba(255,255,255,.55)}
+
+/* mobile action bar */
+.mbar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px -12px rgba(16,36,58,.25);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;font-size:.72rem;font-weight:600;color:var(--navy);padding:6px;border-radius:12px;min-height:48px;justify-content:center}
+.mbar a.primary{background:var(--emerald);color:#fff}
+@media (max-width:760px){.mbar{display:grid}}
+
+/* preview banner */
+.pv{background:#fff4dd;color:#6b4e12;font-size:.8rem;text-align:center;padding:8px 16px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<div class="pv" data-i18n="preview">Design preview — contact details, photos and reviews are placeholders until confirmed by Dina Griman.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 00-7.1 0L12 7.3l-1.7-1.7a5 5 0 00-7.1 7.1L12 21.5l8.8-8.8a5 5 0 000-7.1z"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2M3 13h18"/></symbol>
+  <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 5c-2-2-6-2-7 1-1 3 1 5 1.5 8S7 21 8.5 21s1.5-5 3.5-5 2 5 3.5 5 1.5-4 2-7 2.5-5 1.5-8c-1-3-5-3-7-1z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5A2.1 2.1 0 0016.5 4.5L13 8 4.8 6.2l-1.3 1.3 6.6 3.6-3.2 3.2-2.4-.4-1 1 3 2 2 3 1-1-.4-2.4 3.2-3.2 3.6 6.6z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20a6.5 6.5 0 00-4-6"/></symbol>
+  <symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0114 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Dina Griman — home">
+      <span class="mono" aria-hidden="true">DG</span>
+      <span><b>Dina Griman</b><small data-i18n="brandSub">Licensed Insurance Broker</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="menu">
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#services" data-i18n="nav.services">Insurance</a></li>
+        <li><a href="#calculator" data-i18n="nav.calc">Calculator</a></li>
+        <li><a href="#reviews" data-i18n="nav.reviews">Reviews</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        <button type="button" data-lang="he" aria-pressed="false">HE</button>
+      </div>
+      <a class="btn btn-gold" href="#contact" data-i18n="cta.quote">Get a Quote</a>
+      <button class="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg class="ico" style="width:26px;height:26px"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div class="drawer" id="drawer">
+    <a href="#about" data-i18n="nav.about">About</a><a href="#services" data-i18n="nav.services">Insurance</a><a href="#calculator" data-i18n="nav.calc">Calculator</a><a href="#reviews" data-i18n="nav.reviews">Reviews</a><a href="#contact" data-i18n="nav.contact">Contact</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top" style="padding:0">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow reveal" data-i18n="hero.eyebrow">Winnipeg, Manitoba · Since 2014</div>
+      <h1 class="reveal d1" data-i18n-html="hero.title">Protect What <em>Matters Most</em></h1>
+      <p class="lead reveal d2" data-i18n="hero.sub">Personalized insurance solutions for you, your family, and your future.</p>
+      <div class="ctas reveal d3">
+        <a class="btn btn-gold" href="#contact"><span data-i18n="cta.quote">Get a Quote</span><svg class="ico flip"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#contact"><svg class="ico"><use href="#i-cal"/></svg><span data-i18n="cta.book">Book a Consultation</span></a>
+        <a class="btn btn-ghost" href="#services" data-i18n="cta.explore">Explore Insurance Options</a>
+      </div>
+    </div>
+    <div class="portrait reveal d2">
+      <div class="frame"><div class="ph"><div class="big">DG</div><p data-i18n="hero.photo">Professional portrait of Dina — approved original photo goes here</p></div></div>
+      <div class="badge b1"><span class="dot"><svg class="ico"><use href="#i-shield"/></svg></span><span data-i18n-html="hero.badge1">Licensed broker<small>Independent advice</small></span></div>
+      <div class="badge b2"><span class="dot"><svg class="ico"><use href="#i-globe"/></svg></span><span>EN · RU · HE<small data-i18n="hero.badge2">Service languages</small></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="container trust">
+  <div class="trust-grid reveal">
+    <div class="trust-item"><span class="ic"><svg class="ico"><use href="#i-cal"/></svg></span><div><b data-i18n="trust.1">Serving Clients Since 2014</b><span data-i18n="trust.1s">Over a decade of experience</span></div></div>
+    <div class="trust-item"><span class="ic"><svg class="ico"><use href="#i-user"/></svg></span><div><b data-i18n="trust.2">Personalized Insurance Solutions</b><span data-i18n="trust.2s">Built around your situation</span></div></div>
+    <div class="trust-item"><span class="ic"><svg class="ico"><use href="#i-map"/></svg></span><div><b data-i18n="trust.3">Serving Clients Across 7 Canadian Provinces</b><span>MB · SK · AB · BC · ON · NB · NS</span></div></div>
+    <div class="trust-item"><span class="ic"><svg class="ico"><use href="#i-globe"/></svg></span><div><b data-i18n="trust.4">English, Russian &amp; Hebrew</b><span data-i18n="trust.4s">Consultations in your language</span></div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal"><p class="quote"><span data-i18n="about.quote">Insurance is not about policies. It is about the people you love and the future you are building.</span><span class="sig" data-i18n="about.sig">Sample text — to be replaced with Dina's own words</span></p></div>
+    <div class="reveal d1">
+      <div class="eyebrow" data-i18n="about.eyebrow">About Dina</div>
+      <h2 style="font-size:clamp(2rem,3.6vw,2.9rem);margin:12px 0 18px" data-i18n="about.title">A trusted advisor for families in Winnipeg and beyond</h2>
+      <p style="color:var(--muted);font-size:1.05rem" data-i18n="about.p">Since 2014, Dina Griman has helped individuals, families and newcomers to Canada understand their options and choose coverage that fits their needs and budget — explained clearly, in English, Russian or Hebrew.</p>
+      <ul class="checks">
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="about.c1">Needs-based advice — you only get what you actually need</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="about.c2">Options from multiple Canadian insurers compared for you</span></li>
+        <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="about.c3">Ongoing support when your life or your policy changes</span></li>
+      </ul>
+      <a class="btn btn-outline" href="#contact"><span data-i18n="about.more">More about Dina</span><svg class="ico flip"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="eyebrow" data-i18n="svc.eyebrow">Insurance services</div>
+      <h2 data-i18n="svc.title">Coverage for every stage of life</h2>
+      <p data-i18n="svc.sub">From protecting your family's income to welcoming parents on a Super Visa — find the right solution with professional guidance.</p>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="sec-head reveal"><div class="eyebrow" data-i18n="why.eyebrow">Why work with Dina</div><h2 data-i18n="why.title">Clear advice. Honest options. Personal service.</h2></div>
+    <div class="why-grid">
+      <div class="why reveal"><div class="n">01</div><h3 data-i18n="why.1t">Advice in your language</h3><p data-i18n="why.1p">Complex terms explained clearly in English, Russian or Hebrew, so you understand exactly what you are buying.</p></div>
+      <div class="why reveal d1"><div class="n">02</div><h3 data-i18n="why.2t">Your needs come first</h3><p data-i18n="why.2p">A broker works for you, not for a single insurer: we review your situation and compare suitable options.</p></div>
+      <div class="why reveal d2"><div class="n">03</div><h3 data-i18n="why.3t">Support beyond the sale</h3><p data-i18n="why.3p">Questions, policy reviews and life changes — you have a dedicated professional to call.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calc" id="calculator">
+  <div class="container">
+    <div class="sec-head reveal"><div class="eyebrow" data-i18n="calc.eyebrow">Life insurance needs calculator</div><h2 data-i18n="calc.title">How much coverage might your family need?</h2><p data-i18n="calc.sub">A quick, preliminary estimate. It does not show prices — premiums depend on your health, age and the insurer.</p></div>
+    <div class="calc-grid">
+      <form class="panel reveal" id="calcForm" novalidate>
+        <div class="fields">
+          <div class="field"><label for="c-age" data-i18n="calc.age">Your age</label><input id="c-age" type="number" min="18" max="85" value="38" inputmode="numeric"></div>
+          <div class="field"><label for="c-inc" data-i18n="calc.income">Annual income (CAD)</label><input id="c-inc" type="number" min="0" step="1000" value="75000" inputmode="numeric"></div>
+          <div class="field"><label for="c-mort" data-i18n="calc.mortgage">Mortgage balance (CAD)</label><input id="c-mort" type="number" min="0" step="1000" value="280000" inputmode="numeric"></div>
+          <div class="field"><label for="c-debt" data-i18n="calc.debts">Other debts &amp; obligations (CAD)</label><input id="c-debt" type="number" min="0" step="1000" value="20000" inputmode="numeric"></div>
+          <div class="field"><label for="c-dep" data-i18n="calc.deps">Number of dependants</label><input id="c-dep" type="number" min="0" max="15" value="2" inputmode="numeric"></div>
+          <div class="field"><label for="c-ex" data-i18n="calc.existing">Existing life coverage (CAD)</label><input id="c-ex" type="number" min="0" step="1000" value="50000" inputmode="numeric"></div>
+          <div class="field" style="grid-column:1/-1"><label for="c-yrs" data-i18n="calc.years">Years of income protection</label><select id="c-yrs"><option>5</option><option selected>10</option><option>15</option><option>20</option><option>25</option></select></div>
+        </div>
+      </form>
+      <div class="result reveal d1" aria-live="polite">
+        <div class="eyebrow" data-i18n="calc.est">Estimated coverage need</div>
+        <div class="amt" id="cAmt">—</div>
+        <dl>
+          <dt data-i18n="calc.r1">Income replacement</dt><dd id="r1"></dd>
+          <dt data-i18n="calc.r2">Mortgage &amp; debts</dt><dd id="r2"></dd>
+          <dt data-i18n="calc.r3">Minus existing coverage</dt><dd id="r3"></dd>
+        </dl>
+        <div class="note hide" id="cNote"></div>
+        <a class="btn btn-emerald" href="#contact" data-i18n="calc.cta">Request Personalized Quote</a>
+        <p class="warn" data-i18n="calc.warn">This is a preliminary educational estimate only, not a quote, offer or financial advice. Your actual needs, eligibility and premiums are determined after a consultation and the insurer's underwriting.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head center reveal"><div class="eyebrow" data-i18n="rev.eyebrow">Client reviews</div><h2 data-i18n="rev.title">What clients say on Google</h2></div>
+    <div class="reviews-box reveal">
+      <div class="g"><svg class="ico" style="color:var(--gold)"><use href="#i-star"/></svg><span data-i18n="rev.pending">Google Reviews — connection pending</span></div>
+      <p data-i18n="rev.p">Verified reviews, the overall Google rating and the number of reviews will appear here automatically once the Google Places API is connected, or after reviews are approved in the admin panel. No ratings are shown until they are verified.</p>
+      <div class="ctas"><a class="btn btn-outline" href="https://www.google.com/search?q=Dina+Griman+Licensed+Insurance+Broker+Reviews" target="_blank" rel="noopener" data-i18n="rev.all">Read All Reviews</a><a class="btn btn-emerald" href="https://www.google.com/search?q=Dina+Griman+Licensed+Insurance+Broker+Reviews" target="_blank" rel="noopener" data-i18n="rev.leave">Leave a Google Review</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow" data-i18n="ct.eyebrow">Get a quote</div>
+      <h2 style="font-size:clamp(2rem,3.6vw,2.9rem);margin:12px 0 16px" data-i18n="ct.title">Let's find the right coverage for you</h2>
+      <p style="color:var(--muted)" data-i18n="ct.p">Tell us a little about what you need. Dina will contact you personally to discuss your options — no obligation.</p>
+      <div class="cinfo">
+        <div><svg class="ico ic"><use href="#i-phone"/></svg><span><small data-i18n="ct.phone">Phone</small>(204) XXX-XXXX <span class="tbc" data-i18n="tbc">to be confirmed</span></span></div>
+        <div><svg class="ico ic"><use href="#i-mail"/></svg><span><small>Email</small>info@dinagriman.ca <span class="tbc" data-i18n="tbc">to be confirmed</span></span></div>
+        <div><svg class="ico ic"><use href="#i-map"/></svg><span><small data-i18n="ct.office">Office</small>Winnipeg, Manitoba</span></div>
+        <div><svg class="ico ic"><use href="#i-clock"/></svg><span><small data-i18n="ct.hours">Hours</small><span data-i18n="ct.byappt">By appointment</span> <span class="tbc" data-i18n="tbc">to be confirmed</span></span></div>
+      </div>
+    </div>
+    <form class="card reveal d1" id="quoteForm" novalidate>
+      <div class="steps" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+      <p class="eyebrow" id="stepLabel" style="margin:0 0 16px"></p>
+      <div class="step" data-step="1">
+        <div class="f2">
+          <div class="lf"><label for="fn" data-i18n="f.first">First name</label><input id="fn" name="first" autocomplete="given-name" required maxlength="60"><div class="err"></div></div>
+          <div class="lf"><label for="ln" data-i18n="f.last">Last name</label><input id="ln" name="last" autocomplete="family-name" required maxlength="60"><div class="err"></div></div>
+          <div class="lf"><label for="ph" data-i18n="f.phone">Phone number</label><input id="ph" name="phone" type="tel" autocomplete="tel" required placeholder="(204) 555-0123"><div class="err"></div></div>
+          <div class="lf"><label for="em" data-i18n="f.email">Email</label><input id="em" name="email" type="email" autocomplete="email" required><div class="err"></div></div>
+        </div>
+      </div>
+      <div class="step hide" data-step="2">
+        <div class="f2">
+          <div class="lf"><label for="pr" data-i18n="f.province">Province</label><select id="pr" name="province" required></select><div class="err"></div></div>
+          <div class="lf"><label for="it" data-i18n="f.type">Insurance type</label><select id="it" name="type" required></select><div class="err"></div></div>
+          <div class="lf"><label for="pl" data-i18n="f.lang">Preferred language</label><select id="pl" name="lang"><option value="en">English</option><option value="ru">Русский</option><option value="he">עברית</option></select><div class="err"></div></div>
+          <div class="lf"><label for="pc" data-i18n="f.method">Preferred contact method</label><select id="pc" name="method"></select><div class="err"></div></div>
+        </div>
+      </div>
+      <div class="step hide" data-step="3">
+        <div class="lf"><label for="ai" data-i18n="f.info">Additional information</label><textarea id="ai" name="info" maxlength="1500"></textarea><div class="err" data-i18n="f.noSensitive" style="color:var(--muted)">Please do not include your SIN, passport, banking or detailed medical information.</div></div>
+        <label class="consent"><input type="checkbox" id="cs" required><span data-i18n="f.consent">I consent to Dina Griman contacting me by phone, email or text about my insurance request. I can withdraw consent at any time.</span></label>
+        <div class="lf"><div class="err" id="csErr"></div></div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline hide" id="back" data-i18n="f.back">Back</button>
+        <button type="button" class="btn btn-emerald" id="next" style="margin-inline-start:auto" data-i18n="f.next">Continue</button>
+      </div>
+      <div class="status info" id="fStatus" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div><a class="brand" href="#top"><span class="mono">DG</span><span><b style="color:#fff">Dina Griman</b><small data-i18n="brandSub">Licensed Insurance Broker</small></span></a><p style="margin-top:18px;max-width:30em" data-i18n="foot.p">Personalized life, health and travel insurance solutions for clients in Manitoba and across Canada.</p></div>
+      <div><h4 data-i18n="nav.services">Insurance</h4><ul id="footSvc"></ul></div>
+      <div><h4 data-i18n="foot.company">Company</h4><ul><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#calculator" data-i18n="nav.calc">Calculator</a></li><li><a href="#reviews" data-i18n="nav.reviews">Reviews</a></li><li><a href="#contact" data-i18n="nav.contact">Contact</a></li></ul></div>
+      <div><h4 data-i18n="foot.legal">Legal</h4><ul><li><a href="#" data-i18n="foot.privacy">Privacy Policy</a></li><li><a href="#" data-i18n="foot.terms">Terms of Use</a></li><li><a href="#" data-i18n="foot.disc">Insurance Disclaimer</a></li></ul></div>
+    </div>
+    <div class="legal" data-i18n="foot.legaltext">© 2026 Dina Griman. Information on this website is general in nature and is not financial or insurance advice. Coverage, eligibility and premiums are subject to the terms and underwriting of each insurer.</div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="#contact"><svg class="ico"><use href="#i-phone"/></svg><span data-i18n="m.call">Call</span></a>
+  <a href="#contact" class="primary"><svg class="ico"><use href="#i-file"/></svg><span data-i18n="cta.quote">Get a Quote</span></a>
+  <a href="#contact"><svg class="ico"><use href="#i-cal"/></svg><span data-i18n="m.book">Book</span></a>
+</nav>
+
+<script>
+const SVC = [
+ {k:"life",ic:"i-heart"},{k:"ci",ic:"i-pulse"},{k:"dis",ic:"i-brief"},{k:"health",ic:"i-tooth"},
+ {k:"travel",ic:"i-plane"},{k:"visitors",ic:"i-users"},{k:"supervisa",ic:"i-passport"}
+];
+const PROV = ["MB","SK","AB","BC","ON","NB","NS"];
+const T = {
+en:{skip:"Skip to content",preview:"Design preview — contact details, photos and reviews are placeholders until confirmed by Dina Griman.",brandSub:"Licensed Insurance Broker",
+ "nav.about":"About","nav.services":"Insurance","nav.calc":"Calculator","nav.reviews":"Reviews","nav.contact":"Contact",
+ "cta.quote":"Get a Quote","cta.book":"Book a Consultation","cta.explore":"Explore Insurance Options",
+ "hero.eyebrow":"Winnipeg, Manitoba · Since 2014","hero.title":"Protect What <em>Matters Most</em>","hero.sub":"Personalized insurance solutions for you, your family, and your future.",
+ "hero.photo":"Professional portrait of Dina — approved original photo goes here","hero.badge1":"Licensed broker<small>Independent advice</small>","hero.badge2":"Service languages",
+ "trust.1":"Serving Clients Since 2014","trust.1s":"Over a decade of experience","trust.2":"Personalized Insurance Solutions","trust.2s":"Built around your situation","trust.3":"Serving Clients Across 7 Canadian Provinces","trust.4":"English, Russian & Hebrew","trust.4s":"Consultations in your language",
+ "about.quote":"Insurance is not about policies. It is about the people you love and the future you are building.","about.sig":"Sample text — to be replaced with Dina's own words","about.eyebrow":"About Dina","about.title":"A trusted advisor for families in Winnipeg and beyond",
+ "about.p":"Since 2014, Dina Griman has helped individuals, families and newcomers to Canada understand their options and choose coverage that fits their needs and budget — explained clearly, in English, Russian or Hebrew.",
+ "about.c1":"Needs-based advice — you only get what you actually need","about.c2":"Options from multiple Canadian insurers compared for you","about.c3":"Ongoing support when your life or your policy changes","about.more":"More about Dina",
+ "svc.eyebrow":"Insurance services","svc.title":"Coverage for every stage of life","svc.sub":"From protecting your family's income to welcoming parents on a Super Visa — find the right solution with professional guidance.","svc.more":"Learn more",
+ "s.life":"Life Insurance","s.life.d":"Term and permanent coverage, mortgage and family protection.",
+ "s.ci":"Critical Illness","s.ci.d":"A lump-sum benefit if you are diagnosed with a covered serious illness.",
+ "s.dis":"Disability Insurance","s.dis.d":"Income replacement if illness or injury stops you from working.",
+ "s.health":"Health & Dental","s.health.d":"Dental, prescription drugs, vision care and extended health benefits.",
+ "s.travel":"Travel Insurance","s.travel.d":"Emergency medical and trip protection when you travel outside your province.",
+ "s.visitors":"Visitors to Canada","s.visitors.d":"Emergency medical coverage for relatives and guests visiting Canada.",
+ "s.supervisa":"Super Visa Insurance","s.supervisa.d":"Coverage for parents and grandparents applying for a Super Visa.",
+ "why.eyebrow":"Why work with Dina","why.title":"Clear advice. Honest options. Personal service.","why.1t":"Advice in your language","why.1p":"Complex terms explained clearly in English, Russian or Hebrew, so you understand exactly what you are buying.","why.2t":"Your needs come first","why.2p":"A broker works for you, not for a single insurer: we review your situation and compare suitable options.","why.3t":"Support beyond the sale","why.3p":"Questions, policy reviews and life changes — you have a dedicated professional to call.",
+ "calc.eyebrow":"Life insurance needs calculator","calc.title":"How much coverage might your family need?","calc.sub":"A quick, preliminary estimate. It does not show prices — premiums depend on your health, age and the insurer.",
+ "calc.age":"Your age","calc.income":"Annual income (CAD)","calc.mortgage":"Mortgage balance (CAD)","calc.debts":"Other debts & obligations (CAD)","calc.deps":"Number of dependants","calc.existing":"Existing life coverage (CAD)","calc.years":"Years of income protection",
+ "calc.est":"Estimated coverage need","calc.r1":"Income replacement","calc.r2":"Mortgage & debts","calc.r3":"Minus existing coverage","calc.cta":"Request Personalized Quote",
+ "calc.warn":"This is a preliminary educational estimate only, not a quote, offer or financial advice. Your actual needs, eligibility and premiums are determined after a consultation and the insurer's underwriting.",
+ "calc.noDeps":"With no dependants, income replacement may matter less — Dina can help you review debts and final expenses instead.","calc.age65":"The selected period goes beyond age 65 — worth discussing how long your income needs protecting.",
+ "rev.eyebrow":"Client reviews","rev.title":"What clients say on Google","rev.pending":"Google Reviews — connection pending","rev.p":"Verified reviews, the overall Google rating and the number of reviews will appear here automatically once the Google Places API is connected, or after reviews are approved in the admin panel. No ratings are shown until they are verified.","rev.all":"Read All Reviews","rev.leave":"Leave a Google Review",
+ "ct.eyebrow":"Get a quote","ct.title":"Let's find the right coverage for you","ct.p":"Tell us a little about what you need. Dina will contact you personally to discuss your options — no obligation.","ct.phone":"Phone","ct.office":"Office","ct.hours":"Hours","ct.byappt":"By appointment","tbc":"to be confirmed",
+ "f.first":"First name","f.last":"Last name","f.phone":"Phone number","f.email":"Email","f.province":"Province","f.type":"Insurance type","f.lang":"Preferred language","f.method":"Preferred contact method","f.info":"Additional information",
+ "f.noSensitive":"Please do not include your SIN, passport, banking or detailed medical information.","f.consent":"I consent to Dina Griman contacting me by phone, email or text about my insurance request. I can withdraw consent at any time.",
+ "f.back":"Back","f.next":"Continue","f.submit":"Send request","f.step":"Step {n} of 3","f.s1":"Your details","f.s2":"Your needs","f.s3":"Final step","f.choose":"Select…",
+ "m.phone":"Phone","m.email":"Email","m.text":"Text message","m.any":"Any",
+ "e.req":"This field is required","e.email":"Enter a valid email address","e.phone":"Enter a valid Canadian phone number","e.consent":"Please confirm your consent to be contacted",
+ "f.preview":"Preview mode: the form is validated but NOT sent. In the full site the request is saved to the database and Dina is notified by email.",
+ "foot.p":"Personalized life, health and travel insurance solutions for clients in Manitoba and across Canada.","foot.company":"Company","foot.legal":"Legal","foot.privacy":"Privacy Policy","foot.terms":"Terms of Use","foot.disc":"Insurance Disclaimer",
+ "foot.legaltext":"© 2026 Dina Griman. Information on this website is general in nature and is not financial or insurance advice. Coverage, eligibility and premiums are subject to the terms and underwriting of each insurer.",
+ "m.call":"Call","m.book":"Book",
+ "p.MB":"Manitoba","p.SK":"Saskatchewan","p.AB":"Alberta","p.BC":"British Columbia","p.ON":"Ontario","p.NB":"New Brunswick","p.NS":"Nova Scotia"},
+ru:{skip:"Перейти к содержанию",preview:"Демонстрационная версия дизайна: контакты, фотографии и отзывы — временные, до подтверждения Диной Гриман.",brandSub:"Лицензированный страховой брокер",
+ "nav.about":"Обо мне","nav.services":"Страхование","nav.calc":"Калькулятор","nav.reviews":"Отзывы","nav.contact":"Контакты",
+ "cta.quote":"Получить расчёт","cta.book":"Записаться на консультацию","cta.explore":"Варианты страхования",
+ "hero.eyebrow":"Виннипег, Манитоба · с 2014 года","hero.title":"Защитите <em>самое важное</em>","hero.sub":"Индивидуальные страховые решения для вас, вашей семьи и вашего будущего.",
+ "hero.photo":"Здесь будет профессиональный портрет Дины — оригинальное фото, одобренное владельцем","hero.badge1":"Лицензированный брокер<small>Независимые рекомендации</small>","hero.badge2":"Языки обслуживания",
+ "trust.1":"Работаем с клиентами с 2014 года","trust.1s":"Более десяти лет опыта","trust.2":"Индивидуальный подход","trust.2s":"Решения под вашу ситуацию","trust.3":"Клиенты в 7 провинциях Канады","trust.4":"Английский, русский и иврит","trust.4s":"Консультации на вашем языке",
+ "about.quote":"Страхование — это не полисы. Это люди, которых вы любите, и будущее, которое вы строите.","about.sig":"Пример текста — будет заменён словами самой Дины","about.eyebrow":"О Дине","about.title":"Надёжный советник для семей в Виннипеге и по всей Канаде",
+ "about.p":"С 2014 года Дина Гриман помогает частным клиентам, семьям и новым иммигрантам разобраться в вариантах страхования и выбрать защиту, которая подходит их потребностям и бюджету, — понятно, на английском, русском или иврите.",
+ "about.c1":"Рекомендации исходя из ваших потребностей — ничего лишнего","about.c2":"Сравнение предложений нескольких канадских страховых компаний","about.c3":"Поддержка, когда меняется ваша жизнь или условия полиса","about.more":"Подробнее о Дине",
+ "svc.eyebrow":"Страховые услуги","svc.title":"Защита на каждом этапе жизни","svc.sub":"От защиты дохода семьи до страховки для родителей по Super Visa — подберём подходящее решение вместе.","svc.more":"Подробнее",
+ "s.life":"Страхование жизни","s.life.d":"Срочное и пожизненное страхование, защита ипотеки и семьи.",
+ "s.ci":"Критические заболевания","s.ci.d":"Единовременная выплата при диагностировании серьёзного заболевания, указанного в полисе.",
+ "s.dis":"Страхование нетрудоспособности","s.dis.d":"Замена дохода, если болезнь или травма лишает вас возможности работать.",
+ "s.health":"Медицина и стоматология","s.health.d":"Стоматология, рецептурные лекарства, зрение и расширенные медицинские льготы.",
+ "s.travel":"Страхование путешествий","s.travel.d":"Экстренная медицинская помощь и защита поездки за пределами провинции.",
+ "s.visitors":"Гости Канады","s.visitors.d":"Экстренное медицинское покрытие для родственников и гостей, приезжающих в Канаду.",
+ "s.supervisa":"Страховка для Super Visa","s.supervisa.d":"Покрытие для родителей, бабушек и дедушек, оформляющих Super Visa.",
+ "why.eyebrow":"Почему Дина","why.title":"Понятные советы. Честные варианты. Личное внимание.","why.1t":"Консультации на вашем языке","why.1p":"Сложные условия простыми словами — на английском, русском или иврите, чтобы вы точно знали, что покупаете.","why.2t":"Ваши интересы — на первом месте","why.2p":"Брокер работает на вас, а не на одну страховую компанию: мы анализируем вашу ситуацию и сравниваем подходящие варианты.","why.3t":"Поддержка и после оформления","why.3p":"Вопросы, пересмотр полиса, изменения в жизни — у вас есть специалист, к которому можно обратиться.",
+ "calc.eyebrow":"Калькулятор страхования жизни","calc.title":"Какая страховая сумма может понадобиться вашей семье?","calc.sub":"Быстрая предварительная оценка. Цены не показываются — стоимость зависит от здоровья, возраста и страховой компании.",
+ "calc.age":"Ваш возраст","calc.income":"Годовой доход (CAD)","calc.mortgage":"Остаток ипотеки (CAD)","calc.debts":"Другие долги и обязательства (CAD)","calc.deps":"Количество иждивенцев","calc.existing":"Имеющееся страхование жизни (CAD)","calc.years":"Сколько лет защищать доход",
+ "calc.est":"Ориентировочная потребность","calc.r1":"Замена дохода","calc.r2":"Ипотека и долги","calc.r3":"Минус имеющееся покрытие","calc.cta":"Запросить индивидуальный расчёт",
+ "calc.warn":"Это предварительная ознакомительная оценка, а не расчёт стоимости, предложение или финансовая консультация. Реальные потребности, право на страхование и стоимость определяются после консультации и андеррайтинга страховой компании.",
+ "calc.noDeps":"Если иждивенцев нет, замена дохода может быть менее важна — Дина поможет оценить долги и прочие расходы.","calc.age65":"Выбранный период выходит за 65 лет — стоит обсудить, как долго нужно защищать доход.",
+ "rev.eyebrow":"Отзывы клиентов","rev.title":"Что говорят клиенты в Google","rev.pending":"Отзывы Google — подключение ожидается","rev.p":"Проверенные отзывы, общий рейтинг Google и количество отзывов появятся здесь автоматически после подключения Google Places API или после одобрения отзывов в панели администратора. Рейтинг не показывается, пока он не подтверждён.","rev.all":"Читать все отзывы","rev.leave":"Оставить отзыв в Google",
+ "ct.eyebrow":"Получить расчёт","ct.title":"Подберём подходящую защиту для вас","ct.p":"Расскажите коротко, что вам нужно. Дина свяжется с вами лично и обсудит варианты — без обязательств.","ct.phone":"Телефон","ct.office":"Офис","ct.hours":"Часы работы","ct.byappt":"По записи","tbc":"требует подтверждения",
+ "f.first":"Имя","f.last":"Фамилия","f.phone":"Телефон","f.email":"Email","f.province":"Провинция","f.type":"Вид страхования","f.lang":"Язык общения","f.method":"Предпочтительный способ связи","f.info":"Дополнительная информация",
+ "f.noSensitive":"Пожалуйста, не указывайте SIN, паспортные, банковские данные и подробную медицинскую информацию.","f.consent":"Я согласен(на), чтобы Дина Гриман связалась со мной по телефону, email или SMS по поводу моего запроса. Я могу отозвать согласие в любой момент.",
+ "f.back":"Назад","f.next":"Далее","f.submit":"Отправить запрос","f.step":"Шаг {n} из 3","f.s1":"Ваши данные","f.s2":"Ваши потребности","f.s3":"Последний шаг","f.choose":"Выберите…",
+ "m.phone":"Телефон","m.email":"Email","m.text":"SMS","m.any":"Любой",
+ "e.req":"Обязательное поле","e.email":"Введите корректный email","e.phone":"Введите корректный канадский номер телефона","e.consent":"Подтвердите согласие на связь",
+ "f.preview":"Демо-режим: форма проверяется, но НЕ отправляется. На полном сайте заявка сохраняется в базе данных, а Дина получает уведомление по email.",
+ "foot.p":"Индивидуальные решения по страхованию жизни, здоровья и путешествий для клиентов в Манитобе и по всей Канаде.","foot.company":"Компания","foot.legal":"Правовая информация","foot.privacy":"Политика конфиденциальности","foot.terms":"Условия использования","foot.disc":"Отказ от ответственности",
+ "foot.legaltext":"© 2026 Дина Гриман. Информация на сайте носит общий характер и не является финансовой или страховой консультацией. Покрытие, право на страхование и стоимость определяются условиями и андеррайтингом каждой страховой компании.",
+ "m.call":"Позвонить","m.book":"Запись",
+ "p.MB":"Манитоба","p.SK":"Саскачеван","p.AB":"Альберта","p.BC":"Британская Колумбия","p.ON":"Онтарио","p.NB":"Нью-Брансуик","p.NS":"Новая Шотландия"},
+he:{skip:"דילוג לתוכן",preview:"תצוגה מקדימה של העיצוב — פרטי הקשר, התמונות והביקורות הם זמניים עד לאישור של דינה גרימן.",brandSub:"סוכנת ביטוח מורשית",
+ "nav.about":"אודות","nav.services":"ביטוח","nav.calc":"מחשבון","nav.reviews":"ביקורות","nav.contact":"צור קשר",
+ "cta.quote":"קבלת הצעת מחיר","cta.book":"קביעת פגישת ייעוץ","cta.explore":"אפשרויות ביטוח",
+ "hero.eyebrow":"ויניפג, מניטובה · מאז 2014","hero.title":"להגן על <em>מה שחשוב באמת</em>","hero.sub":"פתרונות ביטוח מותאמים אישית עבורכם, עבור המשפחה ועבור העתיד שלכם.",
+ "hero.photo":"כאן תופיע תמונת פורטרט מקצועית של דינה — תמונה מקורית שאושרה","hero.badge1":"ברוקרית מורשית<small>ייעוץ בלתי תלוי</small>","hero.badge2":"שפות שירות",
+ "trust.1":"משרתת לקוחות מאז 2014","trust.1s":"יותר מעשור של ניסיון","trust.2":"פתרונות ביטוח מותאמים אישית","trust.2s":"בהתאם למצב שלכם","trust.3":"לקוחות בשבעה מחוזות בקנדה","trust.4":"אנגלית, רוסית ועברית","trust.4s":"ייעוץ בשפה שלכם",
+ "about.quote":"ביטוח הוא לא פוליסות. ביטוח הוא האנשים שאתם אוהבים והעתיד שאתם בונים.","about.sig":"טקסט לדוגמה — יוחלף במילים של דינה","about.eyebrow":"אודות דינה","about.title":"יועצת אמינה למשפחות בוויניפג וברחבי קנדה",
+ "about.p":"מאז 2014 דינה גרימן מסייעת ליחידים, למשפחות ולעולים חדשים בקנדה להבין את האפשרויות ולבחור כיסוי שמתאים לצרכים ולתקציב שלהם — בהסבר ברור, באנגלית, ברוסית או בעברית.",
+ "about.c1":"ייעוץ לפי צרכים — רק מה שבאמת נחוץ לכם","about.c2":"השוואת אפשרויות של כמה חברות ביטוח קנדיות","about.c3":"ליווי שוטף כשהחיים או הפוליסה משתנים","about.more":"עוד על דינה",
+ "svc.eyebrow":"שירותי ביטוח","svc.title":"כיסוי לכל שלב בחיים","svc.sub":"מהגנה על הכנסת המשפחה ועד ביטוח להורים המגיעים בויזת Super Visa — נמצא יחד את הפתרון המתאים.","svc.more":"למידע נוסף",
+ "s.life":"ביטוח חיים","s.life.d":"ביטוח לתקופה ולכל החיים, הגנה על המשכנתא ועל המשפחה.",
+ "s.ci":"מחלות קשות","s.ci.d":"תשלום חד-פעמי באבחון של מחלה קשה המכוסה בפוליסה.",
+ "s.dis":"ביטוח אובדן כושר עבודה","s.dis.d":"תחליף הכנסה כאשר מחלה או פציעה מונעות מכם לעבוד.",
+ "s.health":"בריאות ושיניים","s.health.d":"טיפולי שיניים, תרופות מרשם, ראייה והטבות בריאות מורחבות.",
+ "s.travel":"ביטוח נסיעות","s.travel.d":"כיסוי רפואי לשעת חירום והגנה על הנסיעה מחוץ למחוז.",
+ "s.visitors":"מבקרים בקנדה","s.visitors.d":"כיסוי רפואי לשעת חירום לקרובים ולאורחים המבקרים בקנדה.",
+ "s.supervisa":"ביטוח Super Visa","s.supervisa.d":"כיסוי להורים ולסבים ולסבתות המגישים בקשה ל-Super Visa.",
+ "why.eyebrow":"למה לעבוד עם דינה","why.title":"ייעוץ ברור. אפשרויות כנות. שירות אישי.","why.1t":"ייעוץ בשפה שלכם","why.1p":"מונחים מורכבים מוסברים בבהירות באנגלית, ברוסית או בעברית, כדי שתדעו בדיוק מה אתם רוכשים.","why.2t":"הצרכים שלכם קודמים","why.2p":"ברוקר עובד בשבילכם ולא בשביל חברת ביטוח אחת: אנו בוחנים את המצב שלכם ומשווים אפשרויות מתאימות.","why.3t":"ליווי גם אחרי הרכישה","why.3p":"שאלות, בדיקת פוליסה ושינויים בחיים — יש לכם איש מקצוע זמין.",
+ "calc.eyebrow":"מחשבון צורך בביטוח חיים","calc.title":"כמה כיסוי המשפחה שלכם עשויה להצטרך?","calc.sub":"הערכה ראשונית ומהירה. לא מוצגים מחירים — הפרמיה תלויה בבריאות, בגיל ובחברת הביטוח.",
+ "calc.age":"הגיל שלכם","calc.income":"הכנסה שנתית (CAD)","calc.mortgage":"יתרת משכנתא (CAD)","calc.debts":"חובות והתחייבויות אחרים (CAD)","calc.deps":"מספר תלויים","calc.existing":"כיסוי ביטוח חיים קיים (CAD)","calc.years":"שנות הגנה על ההכנסה",
+ "calc.est":"הערכת הכיסוי הנדרש","calc.r1":"תחליף הכנסה","calc.r2":"משכנתא וחובות","calc.r3":"בניכוי כיסוי קיים","calc.cta":"בקשת הצעה מותאמת אישית",
+ "calc.warn":"זוהי הערכה ראשונית לצורכי מידע בלבד ואינה הצעת מחיר, הצעה או ייעוץ פיננסי. הצרכים, הזכאות והפרמיה בפועל נקבעים לאחר פגישת ייעוץ וחיתום של חברת הביטוח.",
+ "calc.noDeps":"ללא תלויים, תחליף ההכנסה עשוי להיות פחות חשוב — דינה תעזור לבחון חובות והוצאות אחרות.","calc.age65":"התקופה שנבחרה חורגת מגיל 65 — כדאי לשוחח על משך ההגנה הנדרש להכנסה.",
+ "rev.eyebrow":"ביקורות לקוחות","rev.title":"מה הלקוחות אומרים ב-Google","rev.pending":"ביקורות Google — ממתין לחיבור","rev.p":"ביקורות מאומתות, הדירוג הכולל ב-Google ומספר הביקורות יוצגו כאן אוטומטית לאחר חיבור Google Places API או לאחר אישור הביקורות בממשק הניהול. דירוג לא יוצג עד שיאומת.","rev.all":"לכל הביקורות","rev.leave":"כתיבת ביקורת ב-Google",
+ "ct.eyebrow":"קבלת הצעת מחיר","ct.title":"בואו נמצא עבורכם את הכיסוי המתאים","ct.p":"ספרו לנו בקצרה מה אתם צריכים. דינה תיצור איתכם קשר באופן אישי כדי לדון באפשרויות — ללא התחייבות.","ct.phone":"טלפון","ct.office":"משרד","ct.hours":"שעות פעילות","ct.byappt":"בתיאום מראש","tbc":"טעון אישור",
+ "f.first":"שם פרטי","f.last":"שם משפחה","f.phone":"טלפון","f.email":"אימייל","f.province":"מחוז","f.type":"סוג ביטוח","f.lang":"שפה מועדפת","f.method":"דרך התקשרות מועדפת","f.info":"מידע נוסף",
+ "f.noSensitive":"נא לא לכלול מספר SIN, פרטי דרכון, פרטי בנק או מידע רפואי מפורט.","f.consent":"אני מסכים/ה שדינה גרימן תיצור איתי קשר בטלפון, באימייל או בהודעת טקסט בנוגע לבקשת הביטוח שלי. אפשר לבטל את ההסכמה בכל עת.",
+ "f.back":"חזרה","f.next":"המשך","f.submit":"שליחת הבקשה","f.step":"שלב {n} מתוך 3","f.s1":"הפרטים שלכם","f.s2":"הצרכים שלכם","f.s3":"שלב אחרון","f.choose":"בחירה…",
+ "m.phone":"טלפון","m.email":"אימייל","m.text":"הודעת טקסט","m.any":"כל דרך",
+ "e.req":"שדה חובה","e.email":"נא להזין כתובת אימייל תקינה","e.phone":"נא להזין מספר טלפון קנדי תקין","e.consent":"נא לאשר הסכמה ליצירת קשר",
+ "f.preview":"מצב תצוגה מקדימה: הטופס נבדק אך אינו נשלח. באתר המלא הבקשה נשמרת במסד הנתונים ודינה מקבלת התראה באימייל.",
+ "foot.p":"פתרונות מותאמים אישית לביטוח חיים, בריאות ונסיעות ללקוחות במניטובה וברחבי קנדה.","foot.company":"אודות","foot.legal":"מידע משפטי","foot.privacy":"מדיניות פרטיות","foot.terms":"תנאי שימוש","foot.disc":"הבהרה בנושא ביטוח",
+ "foot.legaltext":"© 2026 דינה גרימן. המידע באתר הוא כללי ואינו מהווה ייעוץ פיננסי או ביטוחי. הכיסוי, הזכאות והפרמיה כפופים לתנאים ולחיתום של כל חברת ביטוח.",
+ "m.call":"שיחה","m.book":"פגישה",
+ "p.MB":"מניטובה","p.SK":"ססקצ'ואן","p.AB":"אלברטה","p.BC":"קולומביה הבריטית","p.ON":"אונטריו","p.NB":"ניו ברנזוויק","p.NS":"נובה סקוטיה"}
+};
+let lang = localStorage.getItem("dg-lang") || "en", step = 1;
+const t = k => (T[lang][k] ?? T.en[k] ?? k);
+const fmt = n => new Intl.NumberFormat(lang==="he"?"he-IL":lang==="ru"?"ru-RU":"en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(n);
+const $ = s => document.querySelector(s);
+
+function render(){
+  document.documentElement.lang = lang; document.documentElement.dir = lang==="he"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>el.textContent=t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $("#svcGrid").innerHTML = SVC.map((s,i)=>`<a class="svc reveal in" href="#contact"><span class="ic"><svg class="ico"><use href="#${s.ic}"/></svg></span><h3>${t("s."+s.k)}</h3><p>${t("s."+s.k+".d")}</p><span class="more">${t("svc.more")}<svg class="ico flip"><use href="#i-arrow"/></svg></span></a>`).join("");
+  $("#footSvc").innerHTML = SVC.map(s=>`<li><a href="#services">${t("s."+s.k)}</a></li>`).join("");
+  const keep = (sel,html)=>{const el=$(sel),v=el.value;el.innerHTML=html;if(v)el.value=v;};
+  keep("#pr",`<option value="">${t("f.choose")}</option>`+PROV.map(p=>`<option value="${p}">${t("p."+p)}</option>`).join(""));
+  keep("#it",`<option value="">${t("f.choose")}</option>`+SVC.map(s=>`<option value="${s.k}">${t("s."+s.k)}</option>`).join(""));
+  keep("#pc",["phone","email","text","any"].map(m=>`<option value="${m}">${t("m."+m)}</option>`).join(""));
+  if(!$("#pl").dataset.touched) $("#pl").value = lang;
+  showStep(); calc();
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("dg-lang",lang);render();});
+$("#pl").addEventListener("change",e=>e.target.dataset.touched=1);
+
+// mobile menu
+const burger=$(".burger"),drawer=$("#drawer");
+burger.onclick=()=>{const o=drawer.classList.toggle("open");burger.setAttribute("aria-expanded",o);};
+drawer.querySelectorAll("a").forEach(a=>a.onclick=()=>{drawer.classList.remove("open");burger.setAttribute("aria-expanded",false);});
+
+// calculator
+function num(id){const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0;}
+function calc(){
+  const age=num("#c-age"),inc=num("#c-inc"),yrs=num("#c-yrs"),deps=num("#c-dep");
+  const income=inc*yrs, debts=num("#c-mort")+num("#c-debt"), ex=num("#c-ex");
+  const need=Math.max(0,income+debts-ex);
+  $("#cAmt").textContent=fmt(Math.round(need/1000)*1000);
+  $("#r1").textContent=fmt(income);$("#r2").textContent=fmt(debts);$("#r3").textContent="− "+fmt(ex);
+  const notes=[]; if(!deps) notes.push(t("calc.noDeps")); if(age && age+yrs>65) notes.push(t("calc.age65"));
+  const n=$("#cNote"); n.textContent=notes.join(" "); n.classList.toggle("hide",!notes.length);
+}
+$("#calcForm").addEventListener("input",calc);
+
+// multi-step form
+const v = {
+  first:x=>x.trim()?"":"e.req", last:x=>x.trim()?"":"e.req",
+  phone:x=>/^\+?1?[\s\-.(]*\d{3}[\s\-.)]*\d{3}[\s\-.]*\d{4}$/.test(x.trim())?"":(x.trim()?"e.phone":"e.req"),
+  email:x=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.trim())?"":(x.trim()?"e.email":"e.req"),
+  province:x=>x?"":"e.req", type:x=>x?"":"e.req"
+};
+function validate(n){
+  let ok=true;
+  document.querySelectorAll(`.step[data-step="${n}"] [name]`).forEach(el=>{
+    const f=v[el.name]; if(!f) return; const e=f(el.value);
+    el.setAttribute("aria-invalid",!!e); el.parentElement.querySelector(".err").textContent=e?t(e):""; if(e&&ok){ok=false;el.focus();}
+  });
+  if(n===3){const c=$("#cs").checked;$("#csErr").textContent=c?"":t("e.consent");if(!c)ok=false;}
+  return ok;
+}
+function showStep(){
+  document.querySelectorAll(".step").forEach(s=>s.classList.toggle("hide",+s.dataset.step!==step));
+  document.querySelectorAll(".steps span").forEach((s,i)=>s.classList.toggle("on",i<step));
+  $("#stepLabel").textContent=t("f.step").replace("{n}",step)+" · "+t("f.s"+step);
+  $("#back").classList.toggle("hide",step===1);
+  $("#next").textContent=step===3?t("f.submit"):t("f.next");
+}
+$("#next").onclick=()=>{
+  if(!validate(step)) return;
+  if(step<3){step++;showStep();return;}
+  const s=$("#fStatus"); s.textContent=t("f.preview"); s.classList.add("show");
+};
+$("#back").onclick=()=>{step--;showStep();};
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+render();
+</script>
+</body>
+</html>
