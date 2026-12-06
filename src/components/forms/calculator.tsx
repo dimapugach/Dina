@@ -18,14 +18,17 @@ export function lifeNeed(v: Record<keyof Vals, number>) {
 export function Calculator() {
   const { dict, locale } = useI18n();
   const c = dict.calculator;
-  const [v, setV] = useState<Vals>({ age: "38", income: "75000", mortgage: "280000", debts: "20000", dependants: "2", existing: "50000", years: "10" });
-  const nums = useMemo(() => Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Number(x)])) as Record<keyof Vals, number>, [v]);
-  const invalid = (Object.keys(limits) as (keyof Vals)[]).filter((k) => v[k] === "" || !Number.isFinite(nums[k]) || nums[k] < limits[k][0] || nums[k] > limits[k][1]);
+  // Fields start empty; empty amounts count as 0. Age and income are needed for an estimate.
+  const [v, setV] = useState<Vals>({ age: "", income: "", mortgage: "", debts: "", dependants: "", existing: "", years: "10" });
+  const nums = useMemo(() => Object.fromEntries(Object.entries(v).map(([k, x]) => [k, x === "" ? 0 : Number(x)])) as Record<keyof Vals, number>, [v]);
+  const invalid = (Object.keys(limits) as (keyof Vals)[]).filter((k) => v[k] !== "" && (!Number.isFinite(nums[k]) || nums[k] < limits[k][0] || nums[k] > limits[k][1]));
+  const ready = v.age !== "" && v.income !== "" && invalid.length === 0;
   const r = lifeNeed(nums);
   const money = (n: number) => new Intl.NumberFormat(localeMeta[locale].intl, { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(n);
-  const notes = [nums.dependants === 0 && c.noDependants, nums.age + nums.years > 65 && c.pastRetirement].filter(Boolean) as string[];
+  const notes = !ready ? [] : [v.dependants !== "" && nums.dependants === 0 && c.noDependants, nums.age + nums.years > 65 && c.pastRetirement].filter(Boolean) as string[];
 
   function toQuote() {
+    if (!ready) return;
     try { sessionStorage.setItem("dg-calc", JSON.stringify({ ...nums, estimate: Math.round(r.need / 1000) * 1000 })); } catch {}
   }
 
@@ -57,11 +60,12 @@ export function Calculator() {
       </form>
       <div className="flex flex-col gap-3.5 rounded-3xl bg-gradient-to-br from-white to-[#f4efe4] p-7 text-navy md:p-8" aria-live="polite">
         <p className="eyebrow">{c.estimate}</p>
-        <p className="font-serif text-[clamp(2.2rem,4vw,3rem)] leading-none text-emerald">{invalid.length ? "—" : money(Math.round(r.need / 1000) * 1000)}</p>
+        <p className="font-serif text-[clamp(2.2rem,4vw,3rem)] leading-none text-emerald">{ready ? money(Math.round(r.need / 1000) * 1000) : "—"}</p>
+        {!ready && invalid.length === 0 && <p className="text-sm text-muted">{c.enterValues}</p>}
         <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
-          <dt className="text-muted">{c.incomeReplacement}</dt><dd className="text-end font-semibold">{money(r.income)}</dd>
-          <dt className="text-muted">{c.mortgageDebts}</dt><dd className="text-end font-semibold">{money(r.debts)}</dd>
-          <dt className="text-muted">{c.minusExisting}</dt><dd className="text-end font-semibold">− {money(r.existing)}</dd>
+          <dt className="text-muted">{c.incomeReplacement}</dt><dd className="text-end font-semibold">{ready ? money(r.income) : "—"}</dd>
+          <dt className="text-muted">{c.mortgageDebts}</dt><dd className="text-end font-semibold">{ready ? money(r.debts) : "—"}</dd>
+          <dt className="text-muted">{c.minusExisting}</dt><dd className="text-end font-semibold">{ready ? `− ${money(r.existing)}` : "—"}</dd>
         </dl>
         {notes.map((n) => <p key={n} className="rounded-lg bg-emerald/8 px-3 py-2 text-sm text-emerald">{n}</p>)}
         <details className="text-sm text-muted"><summary className="cursor-pointer font-medium text-navy"><Info className="me-1 inline size-4" aria-hidden />{c.howCalculated}</summary><p className="mt-2">{c.formula}</p></details>

@@ -155,6 +155,7 @@ const en = {
       "This is a preliminary educational estimate only, not a quote, offer or financial advice. Your actual needs, eligibility and premiums are determined after a consultation and the insurer's underwriting.",
     noDependants: "With no dependants, income replacement may matter less — Dina can help you review debts and final expenses instead.",
     pastRetirement: "The selected period goes beyond age 65 — worth discussing how long your income needs protecting.",
+    enterValues: "Enter your age and annual income to see an estimate.",
     invalid: "Please enter values between the allowed limits.",
   },
   forms: {
