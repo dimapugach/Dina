@@ -46,12 +46,12 @@ export function Header() {
             <small className="hidden whitespace-nowrap text-[0.68rem] uppercase tracking-[0.08em] text-gold-2 sm:block">{dict.common.brandSub}</small>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex gap-6">
+        <nav aria-label="Main" className="hidden xl:block">
+          <ul className="flex gap-5 2xl:gap-6">
             {nav.map((n) => (
               <li key={n.href}>
                 <Link href={n.href} aria-current={pathname.startsWith(n.href) ? "page" : undefined}
-                  className={cn("relative py-1.5 text-[0.93rem] text-white/80 transition hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-center after:scale-x-0 after:bg-gold after:transition hover:after:scale-x-100", pathname.startsWith(n.href) && "text-white after:scale-x-100")}>
+                  className={cn("relative whitespace-nowrap py-1.5 text-[0.93rem] text-white/80 transition hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[1.5px] after:origin-center after:scale-x-0 after:bg-gold after:transition hover:after:scale-x-100", pathname.startsWith(n.href) && "text-white after:scale-x-100")}>
                   {n.label}
                 </Link>
               </li>
@@ -67,13 +67,13 @@ export function Header() {
               </button>
             ))}
           </div>
-          <Button asChild variant="gold" size="sm" className="hidden lg:inline-flex"><Link href={`/${locale}/quote`}>{dict.common.getQuote}</Link></Button>
-          <button type="button" className="cursor-pointer rounded-lg p-2 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? dict.common.close : dict.common.menu} onClick={() => setOpen((v) => !v)}>
+          <Button asChild variant="gold" size="sm" className="hidden whitespace-nowrap xl:inline-flex"><Link href={`/${locale}/quote`}>{dict.common.getQuote}</Link></Button>
+          <button type="button" className="cursor-pointer rounded-lg p-2 xl:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? dict.common.close : dict.common.menu} onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
-      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-white/10 bg-navy px-5 pb-6 lg:hidden">
+      <nav id="mobile-nav" aria-label="Mobile" hidden={!open} className="border-t border-white/10 bg-navy px-5 pb-6 xl:hidden">
         {nav.map((n) => (
           <Link key={n.href} href={n.href} className="block border-b border-white/8 py-3.5 text-white/90">{n.label}</Link>
         ))}

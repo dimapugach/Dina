@@ -30,7 +30,8 @@ export const defaultSettings: SiteSettings = {
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://ca.linkedin.com/in/dina-griman-029ba4b0",
     instagram: "", youtube: "",
   },
-  media: { heroPhoto: "", aboutPhoto: "", ogImage: "" },
+  // Original photo supplied by the owner — shown as is, no retouching.
+  media: { heroPhoto: "/images/dina-griman.jpg", aboutPhoto: "/images/dina-griman.jpg", ogImage: "" },
   booking: { enabled: true, timezone: "America/Winnipeg", slotMinutes: 30, bufferMinutes: 15, minNoticeHours: 24, maxDaysAhead: 45, formats: ["phone", "video"], inPersonAddress: "" },
   reports: { frequency: "weekly", weekday: 1, recipients: [], lastSentAt: null },
   notifications: { leadEmails: [], sendClientConfirmations: true },
@@ -38,21 +39,28 @@ export const defaultSettings: SiteSettings = {
   retention: { leadMonths: 24, auditMonths: 36 },
 };
 
-export const getSettings = unstable_cache(
-  async (): Promise<SiteSettings> => {
+/** Only the database rows are cached; defaults always come from the current code (so a deploy updates them). */
+const getSettingRows = unstable_cache(
+  async (): Promise<{ key: string; value: unknown }[]> => {
     const db = adminDb();
-    if (!db) return defaultSettings;
+    if (!db) return [];
     const { data, error } = await db.from("site_settings").select("key,value");
-    if (error || !data) return defaultSettings;
-    const merged = structuredClone(defaultSettings) as Record<string, unknown>;
-    for (const row of data) {
-      if (row.key in merged) merged[row.key] = { ...(merged[row.key] as object), ...(row.value as object) };
-    }
-    return merged as SiteSettings;
+    return error || !data ? [] : data;
   },
-  ["site-settings"],
+  ["site-settings-rows"],
   { tags: ["settings"], revalidate: 3600 },
 );
+
+export async function getSettings(): Promise<SiteSettings> {
+  const merged = structuredClone(defaultSettings) as Record<string, unknown>;
+  for (const row of await getSettingRows()) {
+    if (row.key in merged) merged[row.key] = { ...(merged[row.key] as object), ...(row.value as object) };
+  }
+  // An empty photo field in the database must not hide the bundled original photo.
+  const m = merged.media as MediaSettings;
+  for (const k of ["heroPhoto", "aboutPhoto"] as const) if (!m[k]) m[k] = defaultSettings.media[k];
+  return merged as SiteSettings;
+}
 
 export const getServiceSettings = unstable_cache(
   async (): Promise<Record<string, { enabled: boolean; sort: number }>> => {
