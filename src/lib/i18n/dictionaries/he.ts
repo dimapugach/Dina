@@ -143,7 +143,7 @@ const he: Dictionary = {
     mortgage: "יתרת משכנתא (CAD)",
     debts: "חובות והתחייבויות אחרים (CAD)",
     dependants: "מספר תלויים",
-    existing: "כיסוי ביטוח חיים קיים (CAD)",
+    existing: "ביטוח חיים קיים (סכום הכיסוי בפוליסה, CAD)",
     years: "שנות הגנה על ההכנסה",
     yearsUnit: "שנים",
     estimate: "הערכת הכיסוי הנדרש",

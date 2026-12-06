@@ -141,7 +141,7 @@ const en = {
     mortgage: "Mortgage balance (CAD)",
     debts: "Other debts & obligations (CAD)",
     dependants: "Number of dependants",
-    existing: "Existing life coverage (CAD)",
+    existing: "Existing life insurance (policy coverage amount, CAD)",
     years: "Years of income protection",
     yearsUnit: "years",
     estimate: "Estimated coverage need",
