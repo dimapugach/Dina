@@ -10,7 +10,7 @@ const csp = [
   `img-src 'self' data: blob: https://*.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com https://www.google-analytics.com https://i.ytimg.com ${supabaseHost ? "https://" + supabaseHost : ""}`,
   "font-src 'self' data:",
   `connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://*.googletagmanager.com ${supabaseHost ? `https://${supabaseHost} wss://${supabaseHost}` : ""}`,
-  "frame-src https://www.google.com https://www.facebook.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://calendly.com",
+  "frame-src https://www.google.com https://www.facebook.com https://www.youtube-nocookie.com https://challenges.cloudflare.com https://calendly.com https://calendar.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -24,7 +24,8 @@ export type SiteSettings = {
 
 /** Defaults used when the database is not connected. Only data confirmed in the project brief. */
 export const defaultSettings: SiteSettings = {
-  contact: { phone: "", email: "", address: "", city: "Winnipeg, Manitoba", hours: { en: "", ru: "", he: "" }, mapEmbedQuery: "", confirmed: false },
+  // Phone and email as published in public directories / the previous dinagriman.ca contact page (owner asked to use them).
+  contact: { phone: "(204) 995-1306", email: "contact@dinagriman.ca", address: "", city: "Winnipeg, Manitoba", hours: { en: "", ru: "", he: "" }, mapEmbedQuery: "", confirmed: true },
   social: {
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/dina.griman",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://ca.linkedin.com/in/dina-griman-029ba4b0",

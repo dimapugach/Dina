@@ -230,6 +230,8 @@ const en = {
     noPrices: "Prices are not shown online. Premiums depend on age, health, coverage and the insurer — Dina will prepare the options for you.",
   },
   booking: {
+    googleText: "Choose a convenient date and time in Dina’s online calendar. You will receive a confirmation from Google Calendar.",
+    googleButton: "Open the booking calendar",
     title: "Book a Consultation",
     metaDescription: "Book a free insurance consultation with Dina Griman by phone or video call, in English, Russian or Hebrew.",
     heading: "Book a consultation",

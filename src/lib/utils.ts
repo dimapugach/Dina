@@ -10,5 +10,7 @@ export function interpolate(s: string, vars: Record<string, string | number>) {
 }
 
 export function telHref(phone: string) {
-  return "tel:" + phone.replace(/[^\d+]/g, "");
+  const d = phone.replace(/[^\d+]/g, "");
+  // Canadian 10-digit numbers get the +1 country code
+  return "tel:" + (/^\d{10}$/.test(d) ? "+1" + d : d);
 }
