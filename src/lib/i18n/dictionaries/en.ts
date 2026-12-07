@@ -6,6 +6,7 @@ const en = {
       "Dina Griman is a licensed insurance broker in Winnipeg, Manitoba, serving clients since 2014 in English, Russian and Hebrew. Life, critical illness, disability, health & dental, travel, visitors and Super Visa insurance.",
   },
   common: {
+    backToTop: "Back to top",
     skip: "Skip to content",
     brandSub: "Licensed Insurance Broker",
     getQuote: "Get a Quote",

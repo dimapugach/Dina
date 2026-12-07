@@ -23,6 +23,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileBar } from "@/components/layout/mobile-bar";
 import { CookieConsent } from "@/components/layout/cookie-consent";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { PageViewTracker } from "@/components/layout/page-view";
 import { JsonLd } from "@/components/json-ld";
 import { brokerJsonLd, SITE_URL } from "@/lib/seo";
@@ -57,9 +58,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <I18nProvider locale={locale} dict={dict}>
           <a href="#main" className="fixed start-2 top-2 z-[100] -translate-y-20 rounded-lg bg-gold px-4 py-2 font-semibold text-navy focus:translate-y-0">{dict.common.skip}</a>
           <Header />
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1} className="outline-none">{children}</main>
           <Footer locale={locale} dict={dict} settings={settings} services={services} />
           <MobileBar locale={locale} dict={dict} phone={settings.contact.phone} />
+          <BackToTop label={dict.common.backToTop} />
           <CookieConsent />
           <PageViewTracker locale={locale} />
         </I18nProvider>
