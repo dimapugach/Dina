@@ -65,7 +65,7 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
           </div>
           <div className="rounded-3xl border border-line p-8">
             <h2 className="flex items-center gap-2 text-2xl"><MessagesSquare className="size-6 text-emerald" aria-hidden />{a.languagesTitle}</h2>
-            <ul className="mt-5 grid gap-3 text-lg">{(["en", "ru", "he"] as const).map((l) => <li key={l} className="flex items-center justify-between rounded-xl bg-mist px-4 py-3"><span>{dict.languages[l]}</span><span lang={l} className="text-muted">{{ en: "English", ru: "Русский", he: "עברית" }[l]}</span></li>)}</ul>
+            <ul className="mt-5 grid gap-3 text-lg">{({ en: ["en", "ru", "he"], ru: ["ru", "en", "he"], he: ["he", "en", "ru"] } as const)[locale].map((l) => <li key={l} className="flex items-center justify-between rounded-xl bg-mist px-4 py-3"><span>{dict.languages[l]}</span><span lang={l} className="text-muted">{{ en: "English", ru: "Русский", he: "עברית" }[l]}</span></li>)}</ul>
             <Link href={`/${locale}/book`} className="mt-6 inline-block font-semibold text-emerald underline underline-offset-4">{dict.common.bookConsultation}</Link>
           </div>
         </div>
