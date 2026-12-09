@@ -37,7 +37,7 @@ export function brokerJsonLd(opts: { phone?: string; email?: string; image?: str
     ...(opts.image ? { image: opts.image } : {}),
     ...(opts.phone ? { telephone: opts.phone } : {}),
     ...(opts.email ? { email: opts.email } : {}),
-    address: { "@type": "PostalAddress", addressLocality: "Winnipeg", addressRegion: "MB", addressCountry: "CA" },
+    address: { "@type": "PostalAddress", streetAddress: "1661 Portage Ave, 5th Floor", postalCode: "R3J 3T7", addressLocality: "Winnipeg", addressRegion: "MB", addressCountry: "CA" },
     areaServed: ["Manitoba", "Saskatchewan", "Alberta", "British Columbia", "Ontario", "New Brunswick", "Nova Scotia"].map((n) => ({ "@type": "AdministrativeArea", name: n })),
     knowsLanguage: ["en", "ru", "he"],
     founder: { "@type": "Person", name: "Dina Griman", jobTitle: "Licensed Insurance Broker", knowsLanguage: ["English", "Russian", "Hebrew"] },

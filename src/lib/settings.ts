@@ -25,7 +25,7 @@ export type SiteSettings = {
 /** Defaults used when the database is not connected. Only data confirmed in the project brief. */
 export const defaultSettings: SiteSettings = {
   // Phone and email as published in public directories / the previous dinagriman.ca contact page (owner asked to use them).
-  contact: { phone: "(204) 995-1306", email: "contact@dinagriman.ca", address: "", city: "Winnipeg, Manitoba", hours: { en: "", ru: "", he: "" }, mapEmbedQuery: "", confirmed: true },
+  contact: { phone: "(204) 995-1306", email: "contact@dinagriman.ca", address: "1661 Portage Ave, 5th Floor", city: "Winnipeg, MB R3J 3T7", hours: { en: "", ru: "", he: "" }, mapEmbedQuery: "1661 Portage Ave, Winnipeg, MB R3J 3T7", confirmed: true },
   social: {
     facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/dina.griman",
     linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://ca.linkedin.com/in/dina-griman-029ba4b0",

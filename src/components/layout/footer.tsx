@@ -24,7 +24,7 @@ export function Footer({ locale, dict, settings, services }: { locale: Locale; d
             <ul className="mt-5 space-y-2">
               {c.phone && <li><a className="inline-flex items-center gap-2 hover:text-gold-2" href={telHref(c.phone)}><Phone className="size-4" aria-hidden />{c.phone}</a></li>}
               {c.email && <li><a className="inline-flex items-center gap-2 hover:text-gold-2" href={`mailto:${c.email}`}><Mail className="size-4" aria-hidden />{c.email}</a></li>}
-              <li className="inline-flex items-center gap-2"><MapPin className="size-4" aria-hidden />{c.city}</li>
+              <li className="inline-flex items-center gap-2"><MapPin className="size-4" aria-hidden />{c.address ? `${c.address}, ` : ""}{c.city}</li>
             </ul>
             <div className="mt-5 flex gap-3">
               {settings.social.facebook && <a href={settings.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="grid size-10 place-items-center rounded-full bg-white/8 hover:bg-gold hover:text-navy"><Facebook className="size-4" /></a>}
