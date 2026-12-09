@@ -45,6 +45,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     applicationName: "Dina Griman",
     verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
     formatDetection: { telephone: true },
+    // The site has its own EN/RU/HE switcher, so stop Chrome offering to auto-translate.
+    other: { google: "notranslate" },
   };
 }
 
@@ -53,7 +55,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!isLocale(locale)) notFound();
   const [dict, settings, services] = await Promise.all([getDictionary(locale), getSettings(), getEnabledServices()]);
   return (
-    <html lang={locale} dir={localeMeta[locale].dir}>
+    <html lang={locale} dir={localeMeta[locale].dir} translate="no">
       <body className="min-h-dvh">
         <I18nProvider locale={locale} dict={dict}>
           <a href="#main" className="fixed start-2 top-2 z-[100] -translate-y-20 rounded-lg bg-gold px-4 py-2 font-semibold text-navy focus:translate-y-0">{dict.common.skip}</a>
