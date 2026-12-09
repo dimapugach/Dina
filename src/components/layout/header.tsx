@@ -38,10 +38,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/5 bg-navy/92 text-white backdrop-blur-xl backdrop-saturate-150">
-      <div className="container-x flex h-16 items-center justify-between gap-4 md:h-[76px]">
-        <Link href={`/${locale}`} className="flex items-center gap-3" aria-label={`Dina Griman — ${dict.common.home}`}>
+      <div className="container-x flex h-16 items-center justify-between gap-2 sm:gap-4 md:h-[76px]">
+        <Link href={`/${locale}`} className="flex shrink-0 items-center gap-2 sm:gap-3" aria-label={`Dina Griman — ${dict.common.home}`}>
           <Monogram className="size-10 md:size-11" />
-          <span className="leading-tight">
+          <span className="leading-tight max-[359px]:hidden">
             <b className="block whitespace-nowrap font-serif text-[1.12rem] font-semibold">Dina Griman</b>
             <small className="hidden whitespace-nowrap text-[0.68rem] uppercase tracking-[0.08em] text-gold-2 sm:block">{dict.common.brandSub}</small>
           </span>
@@ -58,17 +58,17 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <div role="group" aria-label={dict.common.language} className="flex rounded-full bg-white/8 p-[3px]">
             {locales.map((l) => (
               <button key={l} type="button" lang={l} aria-pressed={l === locale} aria-label={localeMeta[l].label} onClick={() => switchTo(l)}
-                className={cn("min-w-9 cursor-pointer rounded-full px-2.5 py-1.5 text-[0.78rem] font-semibold text-white/75 transition hover:text-white", l === locale && "bg-gold text-navy hover:text-navy")}>
+                className={cn("min-w-8 cursor-pointer rounded-full px-2 py-1.5 sm:min-w-9 sm:px-2.5 text-[0.78rem] font-semibold text-white/75 transition hover:text-white", l === locale && "bg-gold text-navy hover:text-navy")}>
                 {localeMeta[l].short}
               </button>
             ))}
           </div>
           <Button asChild variant="gold" size="sm" className="hidden whitespace-nowrap xl:inline-flex"><Link href={`/${locale}/quote`}>{dict.common.getQuote}</Link></Button>
-          <button type="button" className="cursor-pointer rounded-lg p-2 xl:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? dict.common.close : dict.common.menu} onClick={() => setOpen((v) => !v)}>
+          <button type="button" className="cursor-pointer rounded-lg p-1.5 sm:p-2 xl:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? dict.common.close : dict.common.menu} onClick={() => setOpen((v) => !v)}>
             {open ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
